@@ -34,9 +34,9 @@ jobs:
           unzip -q KriansCamera.zip -d extracted
           echo "ZIP CONTENTS:"
           find extracted -maxdepth 4 -type f | sort | head -300
-          PROJECT_DIR="$(find extracted -type f \\( -name settings.gradle -o -name settings.gradle.kts \\) -print -quit | xargs -r dirname)"
+          PROJECT_DIR="$(find extracted -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs -r dirname)"
           if [ -z "$PROJECT_DIR" ]; then
-            PROJECT_DIR="$(find extracted -type f \\( -name build.gradle -o -name build.gradle.kts \\) -print -quit | xargs -r dirname)"
+            PROJECT_DIR="$(find extracted -type f \( -name build.gradle -o -name build.gradle.kts \) -print -quit | xargs -r dirname)"
           fi
           if [ -z "$PROJECT_DIR" ]; then
             echo "No Gradle project files were found in KriansCamera.zip"
